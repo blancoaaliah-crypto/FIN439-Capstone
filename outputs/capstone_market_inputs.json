@@ -1,0 +1,92 @@
+{
+  "source": "Yahoo Finance adjusted monthly prices",
+  "source_file": "data/capstone_monthly_prices.csv",
+  "source_sha256": "9310c5b2b84b2c1bccfd3509a12d884e54f918364d67d7e741188aee491f1991",
+  "first_price_date": "2021-01-31",
+  "last_price_date": "2026-03-31",
+  "price_observations": 63,
+  "return_observations": 62,
+  "asset_order": [
+    "Treasury bills",
+    "Treasury 10-year note",
+    "Investment-grade bond fund",
+    "Global equity index fund",
+    "Ulta Beauty"
+  ],
+  "annualized_arithmetic_returns": {
+    "Treasury bills": 0.03248931999433434,
+    "Treasury 10-year note": -0.012972358594621248,
+    "Investment-grade bond fund": -0.0006677747995244046,
+    "Global equity index fund": 0.10892047971658805,
+    "Ulta Beauty": 0.1741321362400437
+  },
+  "annualized_geometric_returns": {
+    "Treasury bills": 0.03295879796024259,
+    "Treasury 10-year note": -0.015723853423844414,
+    "Investment-grade bond fund": -0.005211186934530043,
+    "Global equity index fund": 0.1033977967781905,
+    "Ulta Beauty": 0.12860919867050713
+  },
+  "annualized_volatilities": {
+    "Treasury bills": 0.006082442454208759,
+    "Treasury 10-year note": 0.07624870722808583,
+    "Investment-grade bond fund": 0.0963499945876889,
+    "Global equity index fund": 0.14311647657986784,
+    "Ulta Beauty": 0.3197783991877864
+  },
+  "correlation_matrix": {
+    "Treasury bills": {
+      "Treasury bills": 1.0,
+      "Treasury 10-year note": 0.1751899593371064,
+      "Investment-grade bond fund": 0.19780262844495908,
+      "Global equity index fund": 0.13287938246087075,
+      "Ulta Beauty": -0.08279571498096841
+    },
+    "Treasury 10-year note": {
+      "Treasury bills": 0.1751899593371064,
+      "Treasury 10-year note": 1.0,
+      "Investment-grade bond fund": 0.9314333413488848,
+      "Global equity index fund": 0.6220565724279523,
+      "Ulta Beauty": 0.21517121575557305
+    },
+    "Investment-grade bond fund": {
+      "Treasury bills": 0.19780262844495908,
+      "Treasury 10-year note": 0.9314333413488848,
+      "Investment-grade bond fund": 1.0,
+      "Global equity index fund": 0.7933370250685019,
+      "Ulta Beauty": 0.3184445751342289
+    },
+    "Global equity index fund": {
+      "Treasury bills": 0.13287938246087075,
+      "Treasury 10-year note": 0.6220565724279523,
+      "Investment-grade bond fund": 0.7933370250685019,
+      "Global equity index fund": 1.0,
+      "Ulta Beauty": 0.49777220131706995
+    },
+    "Ulta Beauty": {
+      "Treasury bills": -0.08279571498096841,
+      "Treasury 10-year note": 0.21517121575557305,
+      "Investment-grade bond fund": 0.3184445751342289,
+      "Global equity index fund": 0.49777220131706995,
+      "Ulta Beauty": 1.0
+    }
+  },
+  "ulta_historical_return": 0.1741321362400437,
+  "ulta_geometric_return": 0.12860919867050713,
+  "ulta_volatility": 0.3197783991877864,
+  "ulta_correlations": [
+    -0.08279571498096841,
+    0.21517121575557305,
+    0.3184445751342289,
+    0.49777220131706995
+  ],
+  "liquidity_validated": false,
+  "indirect_exposure_validated": false,
+  "expected_return_validated": false,
+  "limitations": [
+    "Historical returns are not guaranteed future returns.",
+    "Adjusted prices were retrieved retrospectively.",
+    "Monthly prices do not establish five-day liquidity.",
+    "Fund-level indirect issuer exposure remains unknown."
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "execution_time_utc": "2026-12-01T00:53:34.670317+00:00",
+  "total_tests": 36,
+  "passed": 36,
+  "failed": 0,
+  "overall_status": "PASS",
+  "tests": [
+    {
+      "test": "Corporate intrinsic value",
+      "status": "PASS",
+      "details": "Actual: $393.71; Project 1 reference: $393.71"
+    },
+    {
+      "test": "Maximum entry price calculation",
+      "status": "PASS",
+      "details": "Maximum entry price: $334.66"
+    },
+    {
+      "test": "Implied upside calculation",
+      "status": "PASS",
+      "details": "Implied upside: -33.60%"
+    },
+    {
+      "test": "Baseline expected return",
+      "status": "PASS",
+      "details": "Actual: 6.51%"
+    },
+    {
+      "test": "Baseline portfolio volatility",
+      "status": "PASS",
+      "details": "Actual: 9.44%"
+    },
+    {
+      "test": "Proposed portfolio expected return",
+      "status": "PASS",
+      "details": "Illustrative return: 6.51%"
+    },
+    {
+      "test": "Proposed portfolio volatility",
+      "status": "PASS",
+      "details": "Estimated volatility: 9.65%"
+    },
+    {
+      "test": "Historical dataset hash",
+      "status": "PASS",
+      "details": "Current dataset matches recorded SHA-256 hash."
+    },
+    {
+      "test": "Original Project 2 price reconciliation",
+      "status": "PASS",
+      "details": "Maximum monthly return difference: 0.00000076"
+    },
+    {
+      "test": "Reconciliation tolerance",
+      "status": "PASS",
+      "details": "Tolerance: 0.0001"
+    },
+    {
+      "test": "Portfolio weights sum to 100%",
+      "status": "PASS",
+      "details": "Total allocation: 100.00%"
+    },
+    {
+      "test": "No negative portfolio weights",
+      "status": "PASS",
+      "details": "All proposed allocations must be nonnegative."
+    },
+    {
+      "test": "Allocation transfer consistency",
+      "status": "PASS",
+      "details": "5% transferred from global equity to Ulta."
+    },
+    {
+      "test": "Reserve allocation",
+      "status": "PASS",
+      "details": "Reserve: 20.00%"
+    },
+    {
+      "test": "Conservative liquidity calculation",
+      "status": "PASS",
+      "details": "Ulta excluded from confirmed liquidity; other holdings retain Project 2 assumptions."
+    },
+    {
+      "test": "Unresolved evidence prevents approval",
+      "status": "PASS",
+      "details": "No direct Ulta capital allocation authorized."
+    },
+    {
+      "test": "Portfolio screening passes numerical thresholds",
+      "status": "PASS",
+      "details": "Return, reserve, liquidity and direct issuer screening thresholds are satisfied."
+    },
+    {
+      "test": "Corporate valuation contradicts portfolio screen",
+      "status": "PASS",
+      "details": "Portfolio screening is favorable, but Ulta fails the corporate margin-of-safety policy."
+    },
+    {
+      "test": "Corporate failure reaches investment engine",
+      "status": "PASS",
+      "details": "Corporate valuation failure is transferred to the investment decision."
+    },
+    {
+      "test": "Contradiction prevents capital allocation",
+      "status": "PASS",
+      "details": "Integrated system defers the proposed allocation."
+    },
+    {
+      "test": "Saved AI assessment available",
+      "status": "PASS",
+      "details": "Saved Purdue GenAI Studio response is available."
+    },
+    {
+      "test": "Saved AI response revalidation",
+      "status": "PASS",
+      "details": "Saved response is revalidated against the current disclosure and prompt."
+    },
+    {
+      "test": "Actual AI assessment requires review",
+      "status": "PASS",
+      "details": "Recorded severity: MODERATE"
+    },
+    {
+      "test": "Unavailable AI fails closed",
+      "status": "PASS",
+      "details": "Missing AI evidence cannot grant clearance."
+    },
+    {
+      "test": "Invalid AI fails closed",
+      "status": "PASS",
+      "details": "Invalid response cannot grant clearance."
+    },
+    {
+      "test": "Moderate risk without review is blocked",
+      "status": "PASS",
+      "details": "Decision gate rejects inconsistent clearance."
+    },
+    {
+      "test": "Financial screening held constant",
+      "status": "PASS",
+      "details": "Same financial screening, allocation and portfolio assumptions in both cases."
+    },
+    {
+      "test": "Actual AI evidence blocks progression",
+      "status": "PASS",
+      "details": "Actual AI recommendation: DEFER"
+    },
+    {
+      "test": "Synthetic low-risk control changes recommendation",
+      "status": "PASS",
+      "details": "Control recommendation: REVISE"
+    },
+    {
+      "test": "AI changes decision progression",
+      "status": "PASS",
+      "details": "AI risk review changes the system's recommendation under identical financial inputs."
+    },
+    {
+      "test": "AI clearance does not authorize capital",
+      "status": "PASS",
+      "details": "Unresolved evidence and governance requirements prevent capital approval."
+    },
+    {
+      "test": "Zero market price rejected",
+      "status": "PASS",
+      "details": "Market price must be positive."
+    },
+    {
+      "test": "Negative market price rejected",
+      "status": "PASS",
+      "details": "Negative prices are invalid."
+    },
+    {
+      "test": "Nonfinite market price rejected",
+      "status": "PASS",
+      "details": "NaN market price is invalid."
+    },
+    {
+      "test": "Negative allocation rejected",
+      "status": "PASS",
+      "details": "Negative allocations are invalid."
+    },
+    {
+      "test": "Allocation exceeding available equity rejected",
+      "status": "PASS",
+      "details": "Cannot transfer more than the existing 55% global equity allocation."
+    }
+  ],
+  "load_bearing_ai_comparison": {
+    "test_type": "Controlled synthetic interface test",
+    "actual_ai_risk_level": "MODERATE",
+    "actual_ai_recommendation": "DEFER",
+    "synthetic_control_recommendation": "REVISE",
+    "actual_ai_next_step": "Review operating margin and cash-flow risks before progressing to investment due diligence.",
+    "synthetic_control_next_step": "Resolve remaining financial evidence and governance requirements before approval.",
+    "actual_ai_approved_weight": 0.0,
+    "control_approved_weight": 0.0,
+    "limitation": "Synthetic corporate eligibility and low-risk AI control isolate decision logic. They do not represent validated real-world investment conditions."
+  },
+  "locked_changed_input_status": "PENDING \u2014 separate human-authored prediction and GitHub commit required",
+  "limitations": [
+    "Tests verify selected calculations and decision behavior.",
+    "Passing tests do not establish full investment mandate compliance.",
+    "AI controls are synthetic and explicitly labeled.",
+    "Independent SEC source reconciliation is not established by these tests.",
+    "Locked changed-input test remains separate."
+  ]
+}

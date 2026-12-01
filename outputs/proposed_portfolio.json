@@ -1,0 +1,58 @@
+{
+  "baseline_expected_return": 0.0651,
+  "baseline_volatility": 0.0944171594573783,
+  "ulta_expected_return_assumption": 0.08,
+  "ulta_historical_return": 0.1741321362400437,
+  "ulta_historical_volatility": 0.3197783991877864,
+  "minimum_ulta_return": 0.07799999999999994,
+  "proposed_portfolio": {
+    "assets": [
+      "Treasury bills",
+      "Treasury 10-year note",
+      "Investment-grade bond fund",
+      "Global equity index fund",
+      "Ulta Beauty"
+    ],
+    "weights": [
+      0.0,
+      0.2,
+      0.25,
+      0.5,
+      0.05
+    ],
+    "expected_return": 0.0651,
+    "volatility": 0.09649423525497325,
+    "reserve_weight": 0.2,
+    "confirmed_liquid_weight": 0.95,
+    "direct_ulta_weight": 0.05,
+    "total_issuer_exposure": null,
+    "failed_rules": [],
+    "unresolved_items": [
+      "Indirect Ulta exposure unknown",
+      "Ulta liquidity not validated",
+      "Ulta expected return is illustrative"
+    ],
+    "mandate_verdict": "NOT VALIDATED",
+    "loss_rule_status": "Requires CIO clarification",
+    "transaction_cost_status": "Not validated"
+  },
+  "return_change": 0.0,
+  "volatility_change": 0.002077075797594946,
+  "data_hash_verified": true,
+  "price_reconciliation": {
+    "monthly_returns_match": true,
+    "maximum_monthly_return_difference": 7.648229647383431e-07,
+    "tolerance": 0.0001
+  },
+  "model_type": "Project 2 assumptions combined with historically estimated Ulta risk inputs",
+  "expected_return_validated": false,
+  "limitations": [
+    "Ulta expected return is illustrative.",
+    "Historical risk may not predict future risk.",
+    "Hybrid covariance assumptions require review.",
+    "Indirect issuer exposure is unresolved.",
+    "Ulta liquidity is not independently validated.",
+    "Calendar-year loss rule remains unresolved.",
+    "Transaction costs remain unvalidated."
+  ]
+}
