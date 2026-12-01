@@ -1050,3 +1050,133 @@ DEFER full adoption pending further financial and governance validation.
 The investment committee should authorize additional due diligence rather than immediate capital allocation.
 
 The analysis and final decision are my own. AI assisted with development, validation, and documentation. This project is for educational purposes only and does not constitute investment advice.
+
+Clean Repository Reproducibility Test
+
+Test Definition
+
+Test date: November 30, 2026
+
+Operating system: macOS (Apple Silicon)
+
+Python version: 3.14.7
+
+Original repository checkpoint: c712099
+
+Corrected repository checkpoint: 1640d46
+
+Test environment: Independent GitHub clone and newly created Python virtual environment
+
+Private API key required: No, for the saved-evidence workflow
+
+Private .env file present: No
+
+First Failure and Corrective Action
+
+During the initial clean repository test, the Python command failed because the newly created virtual environment had not been activated.
+
+The issue was resolved using source .venv/bin/activate.
+
+A second failure occurred during dependency installation. The requirements.txt file incorrectly contained Git exclusion rules rather than Python package names. As a result, dependency installation failed and Streamlit was unavailable.
+
+The requirements file was corrected in the original repository, committed to GitHub, and retrieved by the independent testing repository.
+
+Correction checkpoint:
+
+https://github.com/blancoaaliah-crypto/FIN439-Capstone/commit/1640d46
+
+Following the correction, all required dependencies installed successfully and the Streamlit server launched on port 8503.
+
+No financial model calculations, AI assessment evidence, or locked prediction records were modified to resolve these failures.
+
+Tested Software Environment
+
+Software
+
+Version
+
+Python
+
+3.14.7
+
+NumPy
+
+2.5.5
+
+Pandas
+
+3.1.2
+
+Requests
+
+2.34.2
+
+Streamlit
+
+1.67.0
+
+yfinance
+
+1.8.0
+
+python-dotenv
+
+1.2.4
+
+Actual Reproducibility Results
+
+Test
+
+Result
+
+Independent GitHub clone
+
+PASS
+
+Fresh virtual environment
+
+PASS
+
+Private .env exclusion
+
+PASS
+
+Dependency installation after correction
+
+PASS
+
+Streamlit server launch
+
+PASS
+
+Formal automated validation
+
+36/36 PASS
+
+Failed formal validation tests
+
+0
+
+Separate locked evidence checks
+
+18/18 PASS
+
+Locked changed-input evidence status
+
+COMPLETED
+
+Saved AI assessment validation without private .env file
+
+PASS
+
+Reproducibility Conclusion
+
+The corrected repository successfully reproduced the formal validation results and locked evidence consistency checks in an independent Python environment.
+
+The initial installation failures demonstrated the importance of testing the application outside its original development environment. Correcting the dependency file improved repository usability and reproducibility.
+
+The saved-evidence workflow does not require the evaluator to obtain a private Purdue GenAI Studio API key.
+
+These results establish successful technical reproducibility within the tested environment. They do not establish complete financial mandate compliance, independent source accuracy, or investment suitability.
+
+The tested dependency versions are recorded above. Future package updates may affect compatibility because the requirements file does not currently pin exact versions.
