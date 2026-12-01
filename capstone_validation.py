@@ -590,7 +590,223 @@ def test_invalid_inputs():
 
 
 # ==================================================
-# 9. EXECUTE AND SAVE VALIDATION RESULTS
+# 9. LOCKED CHANGED-INPUT EVIDENCE
+# ==================================================
+
+def validate_locked_evidence():
+
+    locked_path = (
+        ROOT / "outputs" / "locked_changed_input.json"
+    )
+
+    if not locked_path.exists():
+        return {
+            "status": "PENDING",
+            "details": "Saved changed-input evidence not found.",
+            "checks": {},
+        }
+
+    try:
+        evidence = json.loads(
+            locked_path.read_text(encoding="utf-8")
+        )
+
+        baseline = evidence["baseline"]
+        changed = evidence["changed"]
+
+        base_c = baseline["corporate"]
+        changed_c = changed["corporate"]
+
+        base_i = baseline["investment"]
+        changed_i = changed["investment"]
+
+        base_ai = baseline["ai_assessment"]
+        changed_ai = changed["ai_assessment"]
+
+        prediction_time = datetime.fromisoformat(
+            evidence["prediction_commit_timestamp"]
+        )
+
+        execution_time = datetime.fromisoformat(
+            evidence["execution_time_utc"]
+        )
+
+        checks = {
+            "Prediction checkpoint matches": (
+                evidence["prediction_commit"]
+                == "9e71ca63f0c3aadbc250a0ca8051caddf07517ec"
+            ),
+
+            "Recorded checkpoint precedes rerun": (
+                prediction_time < execution_time
+            ),
+
+            "Original market price matches": (
+                approximately_equal(
+                    base_c["market_price"],
+                    592.94,
+                    0.000001,
+                )
+            ),
+
+            "Changed market price matches": (
+                approximately_equal(
+                    changed_c["market_price"],
+                    300.00,
+                    0.000001,
+                )
+            ),
+
+            "Intrinsic value unchanged": (
+                approximately_equal(
+                    base_c["intrinsic_value"],
+                    changed_c["intrinsic_value"],
+                    0.000001,
+                )
+            ),
+
+            "Implied upside increased": (
+                changed_c["implied_upside"]
+                > base_c["implied_upside"]
+            ),
+
+            "Margin of safety increased": (
+                changed_c["margin_of_safety"]
+                > base_c["margin_of_safety"]
+            ),
+
+            "Corporate eligibility changed": (
+                not base_c["valuation_eligible"]
+                and changed_c["valuation_eligible"]
+            ),
+
+            "Portfolio return unchanged": (
+                approximately_equal(
+                    base_i["proposed_expected_return"],
+                    changed_i["proposed_expected_return"],
+                    0.000001,
+                )
+            ),
+
+            "Portfolio volatility unchanged": (
+                approximately_equal(
+                    base_i["proposed_volatility"],
+                    changed_i["proposed_volatility"],
+                    0.000001,
+                )
+            ),
+
+            "Proposed allocation held constant": (
+                base_i["proposed_ulta_weight"]
+                == changed_i["proposed_ulta_weight"]
+                == 0.05
+            ),
+
+            "Portfolio weights held constant": (
+                np.allclose(
+                    base_i["proposed_weights"],
+                    changed_i["proposed_weights"],
+                )
+            ),
+
+            "AI assessment held constant": (
+                base_ai == changed_ai
+            ),
+
+            "AI risk clearance remains blocked": (
+                not base_i["ai_gate_passed"]
+                and not changed_i["ai_gate_passed"]
+            ),
+
+            "No capital allocation authorized": (
+                base_i["approved_ulta_weight"] == 0
+                and changed_i["approved_ulta_weight"] == 0
+            ),
+
+            "System recommendation remains DEFER": (
+                base_i["system_recommendation"]
+                == changed_i["system_recommendation"]
+                == "DEFER"
+            ),
+
+            "Investment action changed": (
+                base_i["action"] != changed_i["action"]
+            ),
+
+            "Corporate failure resolved": (
+                "Corporate valuation eligibility"
+                in base_i["financial_failures"]
+                and "Corporate valuation eligibility"
+                not in changed_i["financial_failures"]
+            ),
+        }
+
+        checks = {
+            name: bool(passed)
+            for name, passed in checks.items()
+        }
+
+        passed = sum(checks.values())
+        failed = len(checks) - passed
+
+        return {
+            "status": (
+                "COMPLETED"
+                if failed == 0
+                else "REVIEW REQUIRED"
+            ),
+
+            "evidence_file": (
+                "outputs/locked_changed_input.json"
+            ),
+
+            "prediction_commit":
+                evidence["prediction_commit"],
+
+            "prediction_commit_timestamp":
+                evidence["prediction_commit_timestamp"],
+
+            "execution_time_utc":
+                evidence["execution_time_utc"],
+
+            "execution_type":
+                evidence["execution_type"],
+
+            "total_checks": len(checks),
+            "passed": passed,
+            "failed": failed,
+            "checks": checks,
+
+            "details": (
+                "Saved changed-input evidence checked "
+                "separately from formal validation tests."
+            ),
+
+            "limitation": (
+                "Checks verify saved evidence consistency "
+                "and recorded timestamp ordering. They do "
+                "not independently authenticate GitHub "
+                "history or establish prediction authorship."
+            ),
+        }
+
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        ArithmeticError,
+    ) as error:
+
+        return {
+            "status": "REVIEW REQUIRED",
+            "details": str(error),
+            "checks": {},
+        }
+
+
+# ==================================================
+# 10. EXECUTE AND SAVE VALIDATION RESULTS
 # ==================================================
 
 def run_validation():
@@ -619,6 +835,12 @@ def run_validation():
 
     failed = len(RESULTS) - passed
 
+    # Separate evidence review.
+    # Does not execute or overwrite the locked scenario.
+    # Does not change the original 36-test count.
+
+    locked_evidence = validate_locked_evidence()
+
     report = {
         "execution_time_utc": datetime.now(
             timezone.utc
@@ -636,20 +858,31 @@ def run_validation():
         "load_bearing_ai_comparison":
             ai_comparison,
 
-        "locked_changed_input_status": (
-            "PENDING — separate human-authored "
-            "prediction and GitHub commit required"
-        ),
+        "locked_changed_input_status":
+            locked_evidence["status"],
+
+        "locked_changed_input_evidence":
+            locked_evidence,
 
         "limitations": [
             "Tests verify selected calculations "
             "and decision behavior.",
+
             "Passing tests do not establish full "
             "investment mandate compliance.",
+
             "AI controls are synthetic and explicitly labeled.",
+
             "Independent SEC source reconciliation "
-            "is not established by these tests.",
-            "Locked changed-input test remains separate.",
+            "is documented separately and is not "
+            "established by these automated tests.",
+
+            "Locked changed-input evidence checks "
+            "remain separate from formal validation.",
+
+            "Saved evidence checks do not independently "
+            "authenticate prediction authorship or "
+            "remote GitHub history.",
         ],
     }
 
@@ -676,7 +909,37 @@ def run_validation():
     print(f"Failed: {failed}")
     print(f"Overall status: {report['overall_status']}")
 
-    print("\nLocked changed-input test: PENDING")
+    print("\nLOCKED CHANGED-INPUT EVIDENCE")
+    print("-" * 50)
+
+    for name, passed_check in (
+        locked_evidence["checks"].items()
+    ):
+        check_status = (
+            "PASS" if passed_check else "FAIL"
+        )
+
+        print(f"[{check_status}] {name}")
+
+    print(
+        "\nLocked changed-input test: "
+        f"{locked_evidence['status']}"
+    )
+
+    if "total_checks" in locked_evidence:
+
+        print(
+            "Separate evidence checks: "
+            f"{locked_evidence['passed']}/"
+            f"{locked_evidence['total_checks']}"
+        )
+
+    print(locked_evidence["details"])
+
+    print(
+        "\nLocked evidence checks are not included "
+        "in the formal validation test count."
+    )
 
     print(f"\nResults saved to:\n{OUTPUT}")
 
@@ -688,4 +951,10 @@ if __name__ == "__main__":
     report = run_validation()
 
     if report["failed"] > 0:
+        raise SystemExit(1)
+
+    if (
+        report["locked_changed_input_status"]
+        == "REVIEW REQUIRED"
+    ):
         raise SystemExit(1)

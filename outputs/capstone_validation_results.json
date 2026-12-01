@@ -1,5 +1,5 @@
 {
-  "execution_time_utc": "2026-12-01T00:53:34.670317+00:00",
+  "execution_time_utc": "2026-12-01T01:38:29.421306+00:00",
   "total_tests": 36,
   "passed": 36,
   "failed": 0,
@@ -197,12 +197,46 @@
     "control_approved_weight": 0.0,
     "limitation": "Synthetic corporate eligibility and low-risk AI control isolate decision logic. They do not represent validated real-world investment conditions."
   },
-  "locked_changed_input_status": "PENDING \u2014 separate human-authored prediction and GitHub commit required",
+  "locked_changed_input_status": "COMPLETED",
+  "locked_changed_input_evidence": {
+    "status": "COMPLETED",
+    "evidence_file": "outputs/locked_changed_input.json",
+    "prediction_commit": "9e71ca63f0c3aadbc250a0ca8051caddf07517ec",
+    "prediction_commit_timestamp": "2026-11-30T20:05:48-05:00",
+    "execution_time_utc": "2026-12-01T01:22:45.639362+00:00",
+    "execution_type": "Reproducibility rerun",
+    "total_checks": 18,
+    "passed": 18,
+    "failed": 0,
+    "checks": {
+      "Prediction checkpoint matches": true,
+      "Recorded checkpoint precedes rerun": true,
+      "Original market price matches": true,
+      "Changed market price matches": true,
+      "Intrinsic value unchanged": true,
+      "Implied upside increased": true,
+      "Margin of safety increased": true,
+      "Corporate eligibility changed": true,
+      "Portfolio return unchanged": true,
+      "Portfolio volatility unchanged": true,
+      "Proposed allocation held constant": true,
+      "Portfolio weights held constant": true,
+      "AI assessment held constant": true,
+      "AI risk clearance remains blocked": true,
+      "No capital allocation authorized": true,
+      "System recommendation remains DEFER": true,
+      "Investment action changed": true,
+      "Corporate failure resolved": true
+    },
+    "details": "Saved changed-input evidence checked separately from formal validation tests.",
+    "limitation": "Checks verify saved evidence consistency and recorded timestamp ordering. They do not independently authenticate GitHub history or establish prediction authorship."
+  },
   "limitations": [
     "Tests verify selected calculations and decision behavior.",
     "Passing tests do not establish full investment mandate compliance.",
     "AI controls are synthetic and explicitly labeled.",
-    "Independent SEC source reconciliation is not established by these tests.",
-    "Locked changed-input test remains separate."
+    "Independent SEC source reconciliation is documented separately and is not established by these automated tests.",
+    "Locked changed-input evidence checks remain separate from formal validation.",
+    "Saved evidence checks do not independently authenticate prediction authorship or remote GitHub history."
   ]
 }

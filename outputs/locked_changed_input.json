@@ -1,0 +1,200 @@
+{
+  "test_name": "Locked market price sensitivity",
+  "execution_type": "Reproducibility rerun",
+  "execution_time_utc": "2026-12-01T01:22:45.639362+00:00",
+  "prediction_commit": "9e71ca63f0c3aadbc250a0ca8051caddf07517ec",
+  "prediction_commit_timestamp": "2026-11-30T20:05:48-05:00",
+  "changed_input": "Ulta market price",
+  "original_price": 592.94,
+  "changed_price": 300.0,
+  "proposed_ulta_weight": 0.05,
+  "scenario_type": "Hypothetical sensitivity test",
+  "other_inputs": "Held constant",
+  "baseline": {
+    "corporate": {
+      "market_price": 592.94,
+      "reference_date": "2026-10-16",
+      "intrinsic_value": 393.71210393089257,
+      "implied_upside": -0.3360000945611824,
+      "margin_of_safety": -0.5060243108606017,
+      "maximum_entry_price": 334.65528834125865,
+      "valuation_eligible": false,
+      "scenarios": {
+        "Downside | margin pressure": 286.3852081553264,
+        "Base | historic ratios": 393.71210393089257,
+        "Upside | better execution": 463.7447309819412
+      }
+    },
+    "investment": {
+      "baseline_expected_return": 0.0651,
+      "baseline_volatility": 0.0944171594573783,
+      "reserve_weight": 0.2,
+      "liquid_weight": 1.0,
+      "proposed_expected_return": 0.0651,
+      "proposed_volatility": 0.09649423525497325,
+      "proposed_reserve_weight": 0.2,
+      "proposed_liquid_weight": 0.95,
+      "proposed_assets": [
+        "Treasury bills",
+        "Treasury 10-year note",
+        "Investment-grade bond fund",
+        "Global equity index fund",
+        "Ulta Beauty"
+      ],
+      "proposed_weights": [
+        0.0,
+        0.2,
+        0.25,
+        0.5,
+        0.05
+      ],
+      "proposed_mandate_verdict": "NOT VALIDATED",
+      "return_change": 0.0,
+      "volatility_change": 0.002077075797594946,
+      "ulta_expected_return_assumption": 0.08,
+      "ulta_historical_return": 0.1741321362400437,
+      "ulta_historical_volatility": 0.3197783991877864,
+      "minimum_ulta_return": 0.07799999999999994,
+      "data_hash_verified": true,
+      "price_reconciliation": {
+        "monthly_returns_match": true,
+        "maximum_monthly_return_difference": 7.648229647383431e-07,
+        "tolerance": 0.0001
+      },
+      "return_objective": 0.065,
+      "proposed_ulta_weight": 0.05,
+      "approved_ulta_weight": 0.0,
+      "issuer_limit": 0.08,
+      "financial_rules_passed": false,
+      "financial_validation_complete": false,
+      "financial_failures": [
+        "Corporate valuation eligibility"
+      ],
+      "unresolved_items": [
+        "Indirect Ulta exposure unknown",
+        "Ulta liquidity not validated",
+        "Ulta expected return is illustrative"
+      ],
+      "governance_limitations": [
+        "Calendar-year loss rule requires CIO clarification",
+        "Transaction costs not validated"
+      ],
+      "ai_gate_passed": false,
+      "ai_gate_reasons": [
+        "AI financial risk requires human review"
+      ],
+      "failed_rules": [
+        "Corporate valuation eligibility",
+        "AI financial risk requires human review"
+      ],
+      "action": "Do not add Ulta at this time",
+      "system_recommendation": "DEFER",
+      "next_step": "Resolve failed financial eligibility rules before reconsidering the investment."
+    },
+    "ai_assessment": {
+      "available": true,
+      "valid": true,
+      "errors": [],
+      "model": "gemma4:26b-a4b",
+      "risk_category": "margin",
+      "risk_level": "MODERATE",
+      "evidence": "The deleverage of SG&A expenses was primarily due to higher incentive compensation, higher store payroll and benefits, higher corporate overhead primarily due to strategic investments",
+      "financial_impact": "The increase in SG&A as a percentage of sales (from 24.9% to 26.6%) has directly contributed to a compression in operating margin (from 13.9% to 12.4%). If rising payroll, benefits, and strategic overhead costs continue to outpace sales growth, it will further erode operating margins and reduce operating income.",
+      "review_required": true,
+      "source_file": "data/ulta_disclosure.txt",
+      "execution_time_utc": "2026-11-30T23:51:51.025486+00:00"
+    }
+  },
+  "changed": {
+    "corporate": {
+      "market_price": 300.0,
+      "reference_date": "2026-10-16",
+      "intrinsic_value": 393.71210393089257,
+      "implied_upside": 0.3123736797696419,
+      "margin_of_safety": 0.23802190228660491,
+      "maximum_entry_price": 334.65528834125865,
+      "valuation_eligible": true,
+      "scenarios": {
+        "Downside | margin pressure": 286.3852081553264,
+        "Base | historic ratios": 393.71210393089257,
+        "Upside | better execution": 463.7447309819412
+      }
+    },
+    "investment": {
+      "baseline_expected_return": 0.0651,
+      "baseline_volatility": 0.0944171594573783,
+      "reserve_weight": 0.2,
+      "liquid_weight": 1.0,
+      "proposed_expected_return": 0.0651,
+      "proposed_volatility": 0.09649423525497325,
+      "proposed_reserve_weight": 0.2,
+      "proposed_liquid_weight": 0.95,
+      "proposed_assets": [
+        "Treasury bills",
+        "Treasury 10-year note",
+        "Investment-grade bond fund",
+        "Global equity index fund",
+        "Ulta Beauty"
+      ],
+      "proposed_weights": [
+        0.0,
+        0.2,
+        0.25,
+        0.5,
+        0.05
+      ],
+      "proposed_mandate_verdict": "NOT VALIDATED",
+      "return_change": 0.0,
+      "volatility_change": 0.002077075797594946,
+      "ulta_expected_return_assumption": 0.08,
+      "ulta_historical_return": 0.1741321362400437,
+      "ulta_historical_volatility": 0.3197783991877864,
+      "minimum_ulta_return": 0.07799999999999994,
+      "data_hash_verified": true,
+      "price_reconciliation": {
+        "monthly_returns_match": true,
+        "maximum_monthly_return_difference": 7.648229647383431e-07,
+        "tolerance": 0.0001
+      },
+      "return_objective": 0.065,
+      "proposed_ulta_weight": 0.05,
+      "approved_ulta_weight": 0.0,
+      "issuer_limit": 0.08,
+      "financial_rules_passed": true,
+      "financial_validation_complete": false,
+      "financial_failures": [],
+      "unresolved_items": [
+        "Indirect Ulta exposure unknown",
+        "Ulta liquidity not validated",
+        "Ulta expected return is illustrative"
+      ],
+      "governance_limitations": [
+        "Calendar-year loss rule requires CIO clarification",
+        "Transaction costs not validated"
+      ],
+      "ai_gate_passed": false,
+      "ai_gate_reasons": [
+        "AI financial risk requires human review"
+      ],
+      "failed_rules": [
+        "AI financial risk requires human review"
+      ],
+      "action": "Do not add Ulta pending AI financial risk review",
+      "system_recommendation": "DEFER",
+      "next_step": "Review operating margin and cash-flow risks before progressing to investment due diligence."
+    },
+    "ai_assessment": {
+      "available": true,
+      "valid": true,
+      "errors": [],
+      "model": "gemma4:26b-a4b",
+      "risk_category": "margin",
+      "risk_level": "MODERATE",
+      "evidence": "The deleverage of SG&A expenses was primarily due to higher incentive compensation, higher store payroll and benefits, higher corporate overhead primarily due to strategic investments",
+      "financial_impact": "The increase in SG&A as a percentage of sales (from 24.9% to 26.6%) has directly contributed to a compression in operating margin (from 13.9% to 12.4%). If rising payroll, benefits, and strategic overhead costs continue to outpace sales growth, it will further erode operating margins and reduce operating income.",
+      "review_required": true,
+      "source_file": "data/ulta_disclosure.txt",
+      "execution_time_utc": "2026-11-30T23:51:51.025486+00:00"
+    }
+  }
+}

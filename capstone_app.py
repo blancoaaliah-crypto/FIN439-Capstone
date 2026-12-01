@@ -555,8 +555,10 @@ with tabs[2]:
     )
 
     st.caption(
-        "Recorded filing date: March 26, 2026. "
-        "Independent source reconciliation remains pending."
+"Verified filing date: March 26, 2026. "
+"Primary-source reconciliation completed. "
+"Financial figures and supporting quotation "
+"were checked against the original SEC filing."
     )
 
     st.subheader("Supporting Evidence")
@@ -995,21 +997,403 @@ with tabs[3]:
 
     st.subheader("Locked Changed-Input Record")
 
-    st.warning(
-        "PENDING — Human-authored AI-off prediction, "
-        "GitHub commit and controlled execution."
+    locked_path = (
+        Path(__file__).resolve().parent
+        / "outputs"
+        / "locked_changed_input.json"
     )
 
-    st.write(
-        "The locked changed-input test must be completed "
-        "separately from the formal validation suite."
-    )
+    locked_test_completed = False
 
-    st.caption(
-        "The prediction must be independently authored "
-        "and committed before executing the designated "
-        "changed-input scenario."
-    )
+    try:
+        locked_report = json.loads(
+            locked_path.read_text(encoding="utf-8")
+        )
+
+        baseline = locked_report["baseline"]
+        changed = locked_report["changed"]
+
+        base_c = baseline["corporate"]
+        changed_c = changed["corporate"]
+
+        base_i = baseline["investment"]
+        changed_i = changed["investment"]
+
+        base_ai = baseline["ai_assessment"]
+        changed_ai = changed["ai_assessment"]
+
+        locked_checks = {
+            "Intrinsic value unchanged": (
+                abs(
+                    base_c["intrinsic_value"]
+                    - changed_c["intrinsic_value"]
+                ) < 1e-8
+            ),
+            "Implied upside increased": (
+                changed_c["implied_upside"]
+                > base_c["implied_upside"]
+            ),
+            "Margin of safety increased": (
+                changed_c["margin_of_safety"]
+                > base_c["margin_of_safety"]
+            ),
+            "Corporate eligibility changed": (
+                not base_c["valuation_eligible"]
+                and changed_c["valuation_eligible"]
+            ),
+            "Portfolio return unchanged": (
+                abs(
+                    base_i["proposed_expected_return"]
+                    - changed_i["proposed_expected_return"]
+                ) < 1e-8
+            ),
+            "Portfolio volatility unchanged": (
+                abs(
+                    base_i["proposed_volatility"]
+                    - changed_i["proposed_volatility"]
+                ) < 1e-8
+            ),
+            "Proposed allocation held constant": (
+                base_i["proposed_ulta_weight"]
+                == changed_i["proposed_ulta_weight"]
+                == 0.05
+            ),
+            "AI assessment held constant": (
+                base_ai == changed_ai
+            ),
+            "AI risk clearance remains blocked": (
+                not changed_i["ai_gate_passed"]
+            ),
+            "No capital allocation authorized": (
+                base_i["approved_ulta_weight"] == 0
+                and changed_i["approved_ulta_weight"] == 0
+            ),
+            "System recommendation remains DEFER": (
+                base_i["system_recommendation"]
+                == changed_i["system_recommendation"]
+                == "DEFER"
+            ),
+            "Investment action changed": (
+                base_i["action"] != changed_i["action"]
+            ),
+        }
+
+        locked_test_completed = all(
+            locked_checks.values()
+        )
+
+        if locked_test_completed:
+            st.success(
+                "COMPLETED — Saved changed-input evidence "
+                "satisfies all displayed scenario checks."
+            )
+        else:
+            st.error(
+                "Saved changed-input evidence contains "
+                "unexpected results requiring review."
+            )
+
+        st.caption(
+            "This section displays saved reproducibility "
+            "evidence, not a new execution using the "
+            "current sidebar inputs."
+        )
+
+        st.write(
+            "Prediction commit timestamp:",
+            locked_report["prediction_commit_timestamp"],
+        )
+
+        st.write(
+            "Prediction commit hash:",
+            locked_report["prediction_commit"],
+        )
+
+        commit_url = (
+            "https://github.com/blancoaaliah-crypto/"
+            "FIN439-Capstone/commit/"
+            + locked_report["prediction_commit"]
+        )
+
+        st.markdown(
+            f"[View immutable prediction checkpoint]"
+            f"({commit_url})"
+        )
+
+        st.write(
+            "Reproducibility execution time (UTC):",
+            locked_report["execution_time_utc"],
+        )
+
+        st.write(
+            "Execution type:",
+            locked_report["execution_type"],
+        )
+
+        st.write(
+            "Changed input:",
+            locked_report["changed_input"],
+        )
+
+        st.write(
+            "Scenario type:",
+            locked_report["scenario_type"],
+        )
+
+        st.write(
+            "Other inputs:",
+            locked_report["other_inputs"],
+        )
+
+        locked_comparison = pd.DataFrame([
+            (
+                "Market price",
+                f"${base_c['market_price']:.2f}",
+                f"${changed_c['market_price']:.2f}",
+            ),
+            (
+                "Intrinsic value",
+                f"${base_c['intrinsic_value']:.2f}",
+                f"${changed_c['intrinsic_value']:.2f}",
+            ),
+            (
+                "Implied upside / downside",
+                pct(base_c["implied_upside"]),
+                pct(changed_c["implied_upside"]),
+            ),
+            (
+                "Margin of safety",
+                pct(base_c["margin_of_safety"]),
+                pct(changed_c["margin_of_safety"]),
+            ),
+            (
+                "Maximum entry price",
+                f"${base_c['maximum_entry_price']:.2f}",
+                f"${changed_c['maximum_entry_price']:.2f}",
+            ),
+            (
+                "Corporate valuation eligibility",
+                status(base_c["valuation_eligible"]),
+                status(changed_c["valuation_eligible"]),
+            ),
+            (
+                "Proposed portfolio return",
+                pct(base_i["proposed_expected_return"]),
+                pct(changed_i["proposed_expected_return"]),
+            ),
+            (
+                "Proposed portfolio volatility",
+                pct(base_i["proposed_volatility"]),
+                pct(changed_i["proposed_volatility"]),
+            ),
+            (
+                "Proposed Ulta allocation",
+                pct(base_i["proposed_ulta_weight"]),
+                pct(changed_i["proposed_ulta_weight"]),
+            ),
+            (
+                "Approved Ulta allocation",
+                pct(base_i["approved_ulta_weight"]),
+                pct(changed_i["approved_ulta_weight"]),
+            ),
+            (
+                "Portfolio mandate verdict",
+                base_i["proposed_mandate_verdict"],
+                changed_i["proposed_mandate_verdict"],
+            ),
+            (
+                "AI risk severity",
+                base_ai["risk_level"],
+                changed_ai["risk_level"],
+            ),
+            (
+                "AI risk clearance",
+                status(base_i["ai_gate_passed"]),
+                status(changed_i["ai_gate_passed"]),
+            ),
+            (
+                "Investment action",
+                base_i["action"],
+                changed_i["action"],
+            ),
+            (
+                "System recommendation",
+                base_i["system_recommendation"],
+                changed_i["system_recommendation"],
+            ),
+        ], columns=[
+            "Metric",
+            "Baseline",
+            "Changed Input",
+        ])
+
+        st.dataframe(
+            locked_comparison,
+            hide_index=True,
+        )
+
+        st.subheader("Changed-Input Evidence Checks")
+
+        locked_check_table = pd.DataFrame([
+            {
+                "Check": name,
+                "Result": status(passed),
+            }
+            for name, passed in locked_checks.items()
+        ])
+
+        st.dataframe(
+            locked_check_table,
+            hide_index=True,
+        )
+
+        st.caption(
+            "These checks evaluate the saved scenario "
+            "evidence separately from the 36 recorded "
+            "formal validation tests."
+        )
+
+        if locked_test_completed:
+
+            st.subheader("Predicted Versus Actual Results")
+
+            prediction_comparison = pd.DataFrame([
+                (
+                    "Intrinsic value",
+                    "Unchanged",
+                    "Unchanged",
+                    "Match",
+                ),
+                (
+                    "Implied upside",
+                    "Increase",
+                    "Increased",
+                    "Match",
+                ),
+                (
+                    "Margin of safety",
+                    "Increase",
+                    "Increased",
+                    "Match",
+                ),
+                (
+                    "Corporate eligibility",
+                    "Improve",
+                    "FAIL to PASS",
+                    "Match",
+                ),
+                (
+                    "Portfolio return",
+                    "May increase if allocation increases",
+                    "Unchanged",
+                    "Conditional",
+                ),
+                (
+                    "Portfolio volatility",
+                    "May increase if equity exposure increases",
+                    "Unchanged",
+                    "Conditional",
+                ),
+                (
+                    "Investment action",
+                    "Consider subject to constraints",
+                    "Do not add pending AI review",
+                    "Partial match",
+                ),
+                (
+                    "System recommendation",
+                    "DEFER",
+                    "DEFER",
+                    "Match",
+                ),
+            ], columns=[
+                "Metric",
+                "Prediction",
+                "Actual",
+                "Assessment",
+            ])
+
+            st.dataframe(
+                prediction_comparison,
+                hide_index=True,
+            )
+
+            st.subheader("Decision Effect")
+
+            st.write(
+                "The lower hypothetical market price "
+                "improved Ulta's valuation eligibility. "
+                "The corporate eligibility result changed "
+                "from FAIL to PASS."
+            )
+
+            st.write(
+                "The system recommendation remained DEFER, "
+                "but the reason changed from failed "
+                "financial eligibility to required "
+                "AI financial risk review."
+            )
+
+            st.write(
+                "The approved direct Ulta allocation "
+                "remained 0%."
+            )
+
+            st.subheader("Failure Diagnosis")
+
+            st.write(
+                "Portfolio return and volatility remained "
+                "unchanged because the proposed allocation, "
+                "expected returns, volatility assumptions "
+                "and correlations were held constant."
+            )
+
+            st.write(
+                "The current model does not automatically "
+                "translate valuation upside into a "
+                "forward-looking expected return assumption."
+            )
+
+            st.caption(
+                "This is a model limitation rather than "
+                "an observed calculation failure."
+            )
+
+        st.download_button(
+            "Download Locked Changed-Input Evidence",
+            locked_path.read_bytes(),
+            file_name=locked_path.name,
+            mime="application/json",
+        )
+
+        with st.expander("Full Locked Changed-Input Report"):
+            st.json(locked_report)
+
+        st.caption(
+            "The original prediction and detailed "
+            "comparison are documented in "
+            "docs/validation-and-ai-use.md."
+        )
+
+        st.warning(
+            "Successful scenario reproduction does not "
+            "establish full investment mandate compliance."
+        )
+
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        ArithmeticError,
+    ) as error:
+
+        locked_test_completed = False
+
+        st.warning(
+            "Locked changed-input evidence is unavailable "
+            f"or invalid: {error}"
+        )
 
 
 # ==================================================
@@ -1140,9 +1524,24 @@ with tabs[4]:
         "system behavior but do not establish full "
         "investment mandate compliance.",
 
-        "Independent SEC source reconciliation and the "
-        "locked changed-input test remain pending.",
+        "SEC source reconciliation supports the historical "
+"disclosure extract but does not independently "
+"validate future financial forecasts or AI severity "
+"classifications.",
+
+        "The locked changed-input test evaluates "
+        "one hypothetical market price scenario "
+        "and does not establish general model validity.",
+
+        "The current model does not automatically "
+        "translate valuation upside into expected "
+        "portfolio returns.",
     ])
+
+    if not locked_test_completed:
+        st.warning(
+            "Locked changed-input evidence requires review."
+        )
 
     show_items(investment["governance_limitations"])
 
