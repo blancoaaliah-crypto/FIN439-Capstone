@@ -38,7 +38,7 @@ Remaining Limitations
 
 The revised AI continued to assign a moderate severity classification despite limited quantitative evidence. Automated validation confirms response structure and quotation matching but does not independently establish the correctness of the AI's financial interpretation.
 
-The initial test used synthetic evidence rather than an actual Ulta Beauty disclosure. Authentic disclosure testing and integration into the committee decision remain pending.
+The initial test used synthetic evidence rather than an actual Ulta Beauty disclosure. Subsequent testing used an actual Ulta financial disclosure, and the resulting AI assessment was integrated into the committee decision engine.
 
 Supporting Evidence
 
@@ -50,7 +50,9 @@ ai_analysis.py
 
 Additional Validation
 
-Pending further financial, integration, sensitivity, and reproducibility testing.
+Subsequent financial, integration, sensitivity, and AI decision validation was completed. All 36 formal automated tests and 18 separate locked changed-input evidence checks passed.
+
+Clean repository reproducibility testing remains pending.
 
 Ulta Beauty Financial Disclosure Test
 
@@ -130,7 +132,7 @@ the locked changed-input test is performed.
 - Changed input: Ulta market price
 - Original value: $592.94 per share
 - Changed value: $300.00 per share
-- Scenario type: Hypothetical sensitivity test
+- Scenario type: Executed controlled sensitivity test using a simulated market price input
 - Other inputs: Held constant
 
 ### 2. Human-Authored AI-Off Prediction
@@ -283,7 +285,7 @@ independent financial validation.
 - Calendar-year loss compliance requires clarification.
 - Transaction costs have not been validated.
 - Independent SEC source reconciliation remains pending.
-- The hypothetical price is not a refreshed market quote.
+- The $300.00 price represents a simulated market condition. All reported test results are actual outputs from the executed application.
 
 #### Final Committee Recommendation
 
@@ -394,3 +396,657 @@ or full investment mandate compliance.
 ChatGPT assisted with comparing the disclosure
 extract against the original SEC filing and
 documenting the reconciliation.
+
+Formal Automated Validation
+
+Test Execution
+
+Execution date: November 30, 2026
+
+Validation script: capstone_validation.py
+
+Results file: outputs/capstone_validation_results.json
+
+Overall formal validation status: PASS
+
+Reproduction Command
+
+python capstone_validation.py
+
+Actual Validation Results
+
+Validation category
+
+Total tests
+
+Passed
+
+Failed
+
+Baseline financial validation
+
+7
+
+7
+
+0
+
+Data integrity validation
+
+3
+
+3
+
+0
+
+Portfolio validation
+
+6
+
+6
+
+0
+
+Cross-component validation
+
+4
+
+4
+
+0
+
+AI decision gate validation
+
+6
+
+6
+
+0
+
+Load-bearing AI validation
+
+5
+
+5
+
+0
+
+Invalid input validation
+
+5
+
+5
+
+0
+
+Total
+
+36
+
+36
+
+0
+
+All 36 formal automated validation tests passed.
+
+The tests verify selected financial calculations, portfolio allocation consistency, historical data integrity, cross-component decision behavior, AI decision gates, and invalid input handling.
+
+The passing results do not establish complete financial accuracy or full investment mandate compliance.
+
+Formal validation evidence
+
+Financial Data Integrity and Traceability
+
+The expanded historical market dataset contains five assets and 63 monthly adjusted price observations, resulting in 62 monthly return observations.
+
+Data provider: Yahoo Finance through yfinance
+
+First price observation: January 31, 2021
+
+Final price observation: March 31, 2026
+
+Dataset: data/capstone_monthly_prices.csv
+
+Market input calculations: capstone_market_inputs.py
+
+Recorded market inputs: outputs/capstone_market_inputs.json
+
+Data Integrity Results
+
+Validation check
+
+Result
+
+Historical cutoff date
+
+PASS
+
+Shared monthly observations
+
+PASS
+
+Monthly date continuity
+
+PASS
+
+Duplicate date check
+
+PASS
+
+Positive price check
+
+PASS
+
+Missing observation check
+
+PASS
+
+SHA-256 dataset hash verification
+
+PASS
+
+Original Project 2 return reconciliation
+
+PASS
+
+The maximum monthly return difference between the original Project 2 dataset and the expanded dataset was 0.00000076, below the specified tolerance of 0.0001.
+
+The dataset hash confirms that the current dataset matches the recorded version. It does not independently establish the accuracy of the original market data provider.
+
+Historical adjusted prices may include retrospective adjustments and should not be treated as a fully verified point-in-time dataset.
+
+The corporate valuation reference date and portfolio risk estimation cutoff differ. This timing limitation is retained in the investment recommendation.
+
+Cross-Component Contradiction Validation
+
+Test Objective
+
+Determine whether a favorable portfolio screening result can incorrectly override an unfavorable corporate valuation result.
+
+Actual Baseline Results
+
+Financial requirement
+
+Observed result
+
+Screening status
+
+Expected portfolio return of at least 6.5%
+
+6.51%
+
+PASS
+
+Reserve allocation of at least 3%
+
+20.00%
+
+PASS
+
+Five-day liquidity screening of at least 90%
+
+95.00%
+
+PASS
+
+Direct issuer exposure no greater than 8%
+
+5.00%
+
+PASS
+
+Corporate valuation eligibility
+
+Market price exceeds maximum entry price
+
+FAIL
+
+Complete financial validation
+
+Unresolved evidence
+
+INCOMPLETE
+
+The liquidity screening result is based on the existing Project 2 liquidity assumptions. Ulta is excluded from the confirmed liquid allocation.
+
+Aggregate issuer exposure remains unverified.
+
+Contradiction Identified
+
+The proposed portfolio satisfies the selected numerical screening thresholds. However, Ulta's reference market price of $592.94 exceeds the maximum acceptable entry price of $334.66.
+
+The corporate valuation component therefore classifies Ulta as ineligible.
+
+This result is transferred directly to the investment decision engine.
+
+Actual Validation Results
+
+Cross-component test
+
+Result
+
+Portfolio screening passes numerical thresholds
+
+PASS
+
+Corporate valuation contradicts portfolio screen
+
+PASS
+
+Corporate failure reaches investment engine
+
+PASS
+
+Contradiction prevents capital allocation
+
+PASS
+
+All four cross-component tests passed.
+
+These four tests are included in the 36 formal validation tests and are not additional tests.
+
+Decision Effect
+
+Proposed direct Ulta allocation: 5%
+
+Approved direct Ulta allocation: 0%
+
+Investment action: Do not add Ulta at this time
+
+System recommendation: DEFER
+
+The integrated system does not allow favorable portfolio screening to override a failed corporate valuation requirement.
+
+Load-Bearing Generative AI Validation
+
+Test Objective
+
+Determine whether the generative AI assessment materially affects decision progression when financial screening inputs are held constant.
+
+A synthetic eligible corporate interface was used to isolate the investment decision engine. The actual saved Purdue GenAI Studio assessment was compared against a synthetic low-risk AI control.
+
+The synthetic control is not a genuine AI-generated response or a validated investment condition.
+
+Controlled Comparison
+
+Metric
+
+Actual AI assessment
+
+Synthetic low-risk control
+
+Corporate eligibility fixture
+
+Pass
+
+Pass
+
+Proposed Ulta allocation
+
+5%
+
+5%
+
+Financial assumptions
+
+Held constant
+
+Held constant
+
+Expected portfolio return
+
+6.51%
+
+6.51%
+
+Portfolio volatility
+
+9.65%
+
+9.65%
+
+AI risk severity
+
+Moderate
+
+Low
+
+Human review required
+
+Yes
+
+No
+
+AI decision gate
+
+Blocked
+
+Passed
+
+System recommendation
+
+DEFER
+
+REVISE
+
+Approved direct Ulta allocation
+
+0%
+
+0%
+
+Actual Validation Results
+
+Load-bearing AI test
+
+Result
+
+Financial screening held constant
+
+PASS
+
+Actual AI evidence blocks progression
+
+PASS
+
+Synthetic low-risk control changes recommendation
+
+PASS
+
+AI changes decision progression
+
+PASS
+
+AI clearance does not authorize capital
+
+PASS
+
+All five load-bearing AI tests passed.
+
+These five tests are included in the 36 formal validation tests and are not additional tests.
+
+Financial Interpretation
+
+The AI assessment is load-bearing because it changes the system's recommendation and required next step under identical financial screening conditions.
+
+With the actual moderate-risk AI assessment, the system recommends DEFER pending financial risk review.
+
+With the synthetic low-risk control, the system recommends REVISE and permits progression toward further due diligence.
+
+Neither scenario authorizes capital because unresolved financial evidence and governance requirements remain.
+
+Negative Control Testing
+
+The AI decision gate was also tested against unavailable, invalid, and inconsistent AI evidence.
+
+Negative control
+
+Expected behavior
+
+Actual result
+
+AI evidence unavailable
+
+Block clearance
+
+PASS
+
+AI response invalid
+
+Block clearance
+
+PASS
+
+Moderate risk without required review
+
+Block clearance
+
+PASS
+
+The decision engine fails closed when required AI evidence is missing or invalid.
+
+These negative controls are included in the six AI decision gate tests within the formal validation suite.
+
+Locked Changed-Input Evidence Verification
+
+The original controlled changed-input test was executed through the interactive Streamlit application after the human-authored AI-off prediction was committed and pushed to GitHub.
+
+A subsequent reproducibility rerun generated a machine-readable evidence file.
+
+Prediction checkpoint: 9e71ca63f0c3aadbc250a0ca8051caddf07517ec
+
+Prediction checkpoint timestamp: November 30, 2026, 8:05:48 PM EST
+
+Execution type: Reproducibility rerun
+
+Evidence generation script: run_locked_changed_input.py
+
+Evidence file: outputs/locked_changed_input.json
+
+Evidence validation status: COMPLETED
+
+Actual Evidence Consistency Results
+
+Evidence check
+
+Result
+
+Prediction checkpoint matches
+
+PASS
+
+Recorded checkpoint precedes rerun
+
+PASS
+
+Original market price matches
+
+PASS
+
+Changed market price matches
+
+PASS
+
+Intrinsic value unchanged
+
+PASS
+
+Implied upside increased
+
+PASS
+
+Margin of safety increased
+
+PASS
+
+Corporate eligibility changed
+
+PASS
+
+Portfolio return unchanged
+
+PASS
+
+Portfolio volatility unchanged
+
+PASS
+
+Proposed allocation held constant
+
+PASS
+
+Portfolio weights held constant
+
+PASS
+
+AI assessment held constant
+
+PASS
+
+AI risk clearance remains blocked
+
+PASS
+
+No capital allocation authorized
+
+PASS
+
+System recommendation remains DEFER
+
+PASS
+
+Investment action changed
+
+PASS
+
+Corporate failure resolved
+
+PASS
+
+Total
+
+18/18 PASS
+
+The 18 locked evidence consistency checks are separate from the 36 formal automated validation tests.
+
+The checks establish consistency within the saved evidence and recorded timestamp ordering. They do not independently authenticate prediction authorship or remote GitHub history.
+
+The original prediction remains preserved in its pre-execution GitHub checkpoint.
+
+Original prediction checkpoint
+
+Saved changed-input evidence
+
+AI Interaction and Disposition Record
+
+AI tool or model
+
+Purpose
+
+Disposition
+
+ChatGPT
+
+Python development and integration
+
+Reviewed and tested through application execution
+
+ChatGPT
+
+Debugging and validation design
+
+Reviewed through automated validation
+
+ChatGPT
+
+Financial methodology review
+
+Subject to human financial judgment
+
+ChatGPT
+
+Documentation assistance
+
+Reviewed and revised by the author
+
+Purdue GenAI Studio — gemma4:26b-a4b
+
+Original synthetic disclosure assessment
+
+Challenged because moderate risk did not require human review
+
+Purdue GenAI Studio — gemma4:26b-a4b
+
+Revised synthetic disclosure assessment
+
+Accepted for testing after the review policy was corrected
+
+Purdue GenAI Studio — gemma4:26b-a4b
+
+Actual Ulta financial disclosure assessment
+
+Retained as decision evidence, subject to human financial review
+
+The exact ChatGPT model version used during each development interaction was not separately recorded.
+
+The original and revised AI outputs, disclosure input, and actual saved AI assessment are retained as supporting evidence.
+
+The original moderate-risk assessment was not rejected because of an established factual hallucination. It was challenged because the original review policy permitted an inappropriate level of automatic clearance.
+
+The corrected policy requires human review for moderate, high, or insufficiently supported risk classifications.
+
+The AI-off changed-input prediction was independently authored and recorded by the author before execution.
+
+Final Technical Repository Checkpoint
+
+Date: November 30, 2026
+
+Commit: d5caa34
+
+Commit message: Complete integrated validation and locked changed-input evidence
+
+Branch: main
+
+GitHub push: Successful
+
+Working tree: Clean and synchronized
+
+Formal automated validation: 36/36 PASS
+
+Separate locked evidence consistency checks: 18/18 PASS
+
+Locked changed-input status: COMPLETED
+
+Technical repository checkpoint
+
+The local .env file containing private API credentials was confirmed to be ignored and untracked before the technical checkpoint was committed.
+
+Clean Repository Reproducibility
+
+Status: Pending.
+
+The final clean repository test will evaluate whether a new user can clone the repository, install the documented dependencies, launch the application, reproduce the baseline decision, and execute the validation suite using the saved AI evidence.
+
+The test will document the execution environment, observed results, any initial failure, corrective action, and final reproducibility status.
+
+No clean repository execution result is claimed until this test is completed.
+
+Final Validation Conclusion
+
+The integrated financial decision system passed all 36 formal automated validation tests and all 18 separate locked changed-input evidence consistency checks.
+
+The system successfully demonstrated:
+
+Reuse and integration of corporate valuation and portfolio analysis.
+
+Transfer of material corporate valuation eligibility into the investment decision.
+
+Detection of conflicting corporate and portfolio screening results.
+
+Load-bearing generative AI decision behavior.
+
+AI challenge and correction.
+
+Controlled changed-input execution.
+
+Preservation of the pre-execution prediction checkpoint.
+
+Comparison of predicted and actual results.
+
+Conservative handling of unresolved evidence.
+
+Rejection of invalid financial inputs.
+
+The remaining limitations prevent unconditional investment approval or full system adoption.
+
+Final Investment Action
+
+Maintain the existing Meridian Foundation Reserve portfolio without authorizing a direct Ulta allocation.
+
+Final System Recommendation
+
+DEFER full adoption pending further financial and governance validation.
+
+The investment committee should authorize additional due diligence rather than immediate capital allocation.
+
+The analysis and final decision are my own. AI assisted with development, validation, and documentation. This project is for educational purposes only and does not constitute investment advice.
