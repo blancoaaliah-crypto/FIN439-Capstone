@@ -627,6 +627,7 @@ Defer full system adoption until the remaining financial and governance requirem
 - [Decision Memo](docs/decision-memo.md)
 - [Validation and AI Use Record](docs/validation-and-ai-use.md)
 - [Launch Post](docs/launch-post.md)
+- [Saved Integrated Financial Decision Output](outputs/decision-summary.md)
 
 ## 18. Videos and Transcripts
 
