@@ -71,8 +71,6 @@ progression through validated human-review requirements.
 
 ## 7. Video Timestamp Index
 
-## 7. Video Timestamp Index
-
 ### Video 1 — How I Built It with AI
 
 - [0:02 — Introduction and AI use disclosure](https://youtu.be/xFegRwR_BAY?t=2)
