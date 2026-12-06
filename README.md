@@ -631,25 +631,15 @@ Defer full system adoption until the remaining financial and governance requirem
 
 ## 18. Videos and Transcripts
 
-### Video 1 — How I Built the System with AI
+All three presentations have been recorded and uploaded to YouTube.
 
-- Maximum duration: 6 minutes
-- Video link: https://youtu.be/xFegRwR_BAY
-- Transcript link: https://github.com/blancoaaliah-crypto/FIN439-Capstone/blob/main/docs/Video%201%20Transcript%20-%20How%20I%20Built%20it%20with%20AI.docx
+| Video | Duration | Maximum Duration | Recording | Transcript |
+|---|---|---|---|---|
+| Video 1 — How I Built the System with AI | 5:43 | 6:00 | [Watch Video](https://youtu.be/xFegRwR_BAY) | [Transcript](docs/Video%201%20Transcript%20-%20How%20I%20Built%20it%20with%20AI.docx) |
+| Video 2 — Technical Overview | 9:55 | 10:00 | [Watch Video](https://youtu.be/TCCXyecrmh4) | [Transcript](docs/Video%202%20Transcript%20-%20Technical%20Overview.docx) |
+| Video 3 — Investment Committee Presentation | 7:42 | 8:00 | [Watch Video](https://youtu.be/bOkh76cCCGM) | [Transcript](docs/Video%203%20Transcript%20-%20Investment%20Committee%20Presentation.docx) |
 
-### Video 2 — Technical Overview
-
-- Maximum duration: 10 minutes
-- Video link: https://youtu.be/TCCXyecrmh4
-- Transcript link: https://github.com/blancoaaliah-crypto/FIN439-Capstone/blob/main/docs/Video%202%20Transcript%20-%20Technical%20Overview.docx
-
-### Video 3 — Investment Committee Presentation
-
-- Maximum duration: 8 minutes
-- Video link: https://youtu.be/bOkh76cCCGM
-- Transcript link: https://github.com/blancoaaliah-crypto/FIN439-Capstone/blob/main/docs/Video%203%20Transcript%20-%20Investment%20Committee%20Presentation.docx
-
-Video links, transcripts, durations, and timestamp references will be finalized before submission.
+All three recordings are within their required duration limits.
 
 ## 19. Repository Checkpoints
 
