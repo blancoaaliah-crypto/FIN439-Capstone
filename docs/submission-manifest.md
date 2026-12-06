@@ -45,6 +45,22 @@ Recorded validation results:
 - Clean repository reproducibility: PASS
 - Locked changed-input record: COMPLETED
 
+  ### Load-Bearing Generative AI Component
+
+- Platform: Purdue GenAI Studio
+- Model: `gemma4:26b-a4b`
+- [ai_analysis.py](https://github.com/blancoaaliah-crypto/FIN439-Capstone/blob/main/ai_analysis.py)
+  - `build_prompt()`
+  - `validate_response()`
+- [integration.py](https://github.com/blancoaaliah-crypto/FIN439-Capstone/blob/main/integration.py)
+  - `load_ai_assessment()`
+  - `ai_decision_gate()`
+- [AI execution script](https://github.com/blancoaaliah-crypto/FIN439-Capstone/blob/main/run_ai_disclosure.py)
+
+The AI component interprets financial disclosures,
+classifies financial risk, and influences decision
+progression through validated human-review requirements.
+
 ## 6. Final Financial Decision
 
 - Investment action: Maintain the existing portfolio.
